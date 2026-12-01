@@ -1,8 +1,10 @@
 # Eversports Home Assistant Integration 🎾
 
+<!-- ha-marketplace:exclude-start -->
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-eversports/latest/eversports.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-eversports/releases)
 [![Tests](https://github.com/FaserF/ha-eversports/actions/workflows/tests.yaml/badge.svg)](https://github.com/FaserF/ha-eversports/actions/workflows/tests.yaml)
+<!-- ha-marketplace:exclude-end -->
 
 Track court availability from **Eversports** directly in Home Assistant.
 
@@ -41,11 +43,12 @@ Track court availability from **Eversports** directly in Home Assistant.
 - **Health Checks**: Automatic Home Assistant Repair notification if data cannot be fetched for 24 hours (e.g., due to API or website changes).
 - **Easy Configuration**: Simple setup via the Home Assistant UI.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation 🛠️
 
-### Using HACS (Recommended)
+### Using Home Assistant Marketplace (fka HACS) (Recommended)
 
-1. Open **HACS** in your Home Assistant instance.
+1. Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
 2. Click the three dots in the top right corner and select **Custom repositories**.
 3. Add `https://github.com/FaserF/ha-eversports` with category **Integration**.
 4. Search for **Eversports** and click **Download**.
@@ -57,6 +60,7 @@ Track court availability from **Eversports** directly in Home Assistant.
 2. Extract the ZIP file.
 3. Copy the `custom_components/eversports` folder to your `<config_dir>/custom_components/` directory.
 4. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration ⚙️
 

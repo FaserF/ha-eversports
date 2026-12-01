@@ -1,6 +1,10 @@
 {
   "domain": "eversports",
   "name": "Eversports Court Availability",
+  "categories": [
+    "health_wellbeing",
+    "productivity_information.calendars_todos"
+  ],
   "codeowners": [
     "@FaserF"
   ],
@@ -9,7 +13,7 @@
   "documentation": "https://github.com/FaserF/ha-eversports",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-eversports/issues",
+  "quality_scale": "platinum",
   "requirements": [],
-  "version": "1.0.1-dev0",
-  "quality_scale": "platinum"
+  "version": "1.0.1-dev0"
 }

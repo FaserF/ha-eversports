@@ -110,6 +110,7 @@ class EversportsDataUpdateCoordinator(DataUpdateCoordinator):
                     self.hass,
                     DOMAIN,
                     f"data_fetch_failed_{self.entry.entry_id}",
+                    config_entry_id=self.entry.entry_id,
                     is_fixable=False,
                     severity=ir.IssueSeverity.ERROR,
                     translation_key="data_fetch_failed",
