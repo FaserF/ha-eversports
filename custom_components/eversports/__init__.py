@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import inspect
 from datetime import datetime, timedelta
+from typing import Any
 
 import homeassistant.util.dt as dt_util
 from aiohttp import ClientTimeout
@@ -29,6 +31,24 @@ PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
     Platform.CALENDAR,
 ]
+
+_SUPPORTS_ISSUE_CONFIG_ENTRY_ID = (
+    "config_entry_id" in inspect.signature(ir.async_create_issue).parameters
+)
+
+
+def _async_create_issue(
+    hass: HomeAssistant,
+    domain: str,
+    issue_id: str,
+    *,
+    config_entry_id: str | None = None,
+    **kwargs: Any,
+) -> None:
+    """Create a repair issue compatible with HA versions before and after 2026.12."""
+    if _SUPPORTS_ISSUE_CONFIG_ENTRY_ID and config_entry_id is not None:
+        kwargs["config_entry_id"] = config_entry_id
+    ir.async_create_issue(hass, domain, issue_id, **kwargs)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -110,7 +130,7 @@ class EversportsDataUpdateCoordinator(DataUpdateCoordinator):
         except Exception as err:
             # Check if last success was more than 24 hours ago
             if dt_util.utcnow() - self.last_success > timedelta(hours=24):
-                ir.async_create_issue(
+                _async_create_issue(
                     self.hass,
                     DOMAIN,
                     f"data_fetch_failed_{self.entry.entry_id}",
