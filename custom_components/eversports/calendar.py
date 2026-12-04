@@ -66,7 +66,7 @@ class EversportsCalendar(
                 end=slot["end"],
                 location=f"Facility {self.entry.data.get('facility_id')}",
             )
-            for slot in self.coordinator.data["all_slots"]
+            for slot in (self.coordinator.data or {}).get("all_slots", [])
         ]
 
     async def async_get_events(
