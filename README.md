@@ -32,8 +32,8 @@ Track court availability from **Eversports** directly in Home Assistant.
 | **Trade Republic (Zinsen & kostenlose ETF-Sparpläne)** | Kompatibel mit Home Assistant Depot- & Cashflow-Sensoren | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/tr) |
 | **Finanzfluss Copilot Dashboard** | Automatische Konto-, Depot- & Freistellungsauftrag-Synchronisation | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/finanzfluss) |
 
-
 ---
+
 ## Features ✨
 
 - **Availability Monitoring**: Check free slots for specific sports and facilities.
@@ -104,6 +104,7 @@ action:
         A slot is available at {{ states('sensor.eversports_squash_next_available') }}.
         Total free slots today: {{ state_attr('sensor.eversports_squash_next_available', 'available_slots_count') }}
 ```
+
 </details>
 
 <details>
@@ -132,6 +133,7 @@ action:
       data:
         clickAction: "https://www.eversports.de/s/{{ state_attr('sensor.eversports_squash_next_available', 'facility_id') }}"
 ```
+
 </details>
 
 <details>
@@ -156,6 +158,7 @@ Use this template in a manual **Markdown Card** to get a beautiful overview of a
 *Currently no slots available for today.*
 {% endif %}
 ```
+
 </details>
 
 <details>
@@ -175,6 +178,7 @@ action:
       title: "Eversports Timeout"
       message: "The Eversports integration hasn't updated for 24 hours. Check the Repairs section!"
 ```
+
 </details>
 
 ## Troubleshooting 🔍
