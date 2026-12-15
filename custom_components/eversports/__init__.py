@@ -16,7 +16,7 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
-    UpdateFailedUnreachable,
+    UpdateFailed,
 )
 
 from .const import (
@@ -147,7 +147,7 @@ class EversportsDataUpdateCoordinator(DataUpdateCoordinator):
                     },
                     learn_more_url="https://github.com/FaserF/ha-eversports/issues",
                 )
-            raise UpdateFailedUnreachable(f"Error communicating with API: {err}") from err
+            raise UpdateFailed(f"Error communicating with API: {err}") from err
 
     def process_eversports_data(self, data: dict, api_url: str, now: datetime) -> dict:
         """Process the JSON data from the Eversports API."""
