@@ -32,8 +32,8 @@ Track court availability from **Eversports** directly in Home Assistant.
 | **Trade Republic (Zinsen & kostenlose ETF-Sparpläne)** | Kompatibel mit Home Assistant Depot- & Cashflow-Sensoren | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/tr) |
 | **Finanzfluss Copilot Dashboard** | Automatische Konto-, Depot- & Freistellungsauftrag-Synchronisation | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/finanzfluss) |
 
-
 ---
+
 ## Features ✨
 
 - **Availability Monitoring**: Check free slots for specific sports and facilities.
@@ -43,11 +43,12 @@ Track court availability from **Eversports** directly in Home Assistant.
 - **Health Checks**: Automatic Home Assistant Repair notification if data cannot be fetched for 24 hours (e.g., due to API or website changes).
 - **Easy Configuration**: Simple setup via the Home Assistant UI.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation 🛠️
 
-### Using HACS (Recommended)
+### Using Home Assistant Marketplace (fka HACS) (Recommended)
 
-1. Open **HACS** in your Home Assistant instance.
+1. Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
 2. Click the three dots in the top right corner and select **Custom repositories**.
 3. Add `https://github.com/FaserF/ha-eversports` with category **Integration**.
 4. Search for **Eversports** and click **Download**.
@@ -59,6 +60,7 @@ Track court availability from **Eversports** directly in Home Assistant.
 2. Extract the ZIP file.
 3. Copy the `custom_components/eversports` folder to your `<config_dir>/custom_components/` directory.
 4. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration ⚙️
 
@@ -102,6 +104,7 @@ action:
         A slot is available at {{ states('sensor.eversports_squash_next_available') }}.
         Total free slots today: {{ state_attr('sensor.eversports_squash_next_available', 'available_slots_count') }}
 ```
+
 </details>
 
 <details>
@@ -130,6 +133,7 @@ action:
       data:
         clickAction: "https://www.eversports.de/s/{{ state_attr('sensor.eversports_squash_next_available', 'facility_id') }}"
 ```
+
 </details>
 
 <details>
@@ -154,6 +158,7 @@ Use this template in a manual **Markdown Card** to get a beautiful overview of a
 *Currently no slots available for today.*
 {% endif %}
 ```
+
 </details>
 
 <details>
@@ -173,6 +178,7 @@ action:
       title: "Eversports Timeout"
       message: "The Eversports integration hasn't updated for 24 hours. Check the Repairs section!"
 ```
+
 </details>
 
 ## Troubleshooting 🔍

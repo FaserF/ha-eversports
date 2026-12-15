@@ -2,15 +2,13 @@
   "domain": "eversports",
   "name": "Eversports Court Availability",
   "categories": [
-    "health_wellbeing"
+    "health_wellbeing",
+    "productivity_information.calendars_todos"
   ],
   "codeowners": [
     "@FaserF"
   ],
   "config_flow": true,
-  "connectivity": [
-    "cloud"
-  ],
   "dependencies": [],
   "documentation": "https://github.com/FaserF/ha-eversports",
   "iot_class": "cloud_polling",
