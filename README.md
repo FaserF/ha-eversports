@@ -1,8 +1,10 @@
 # Eversports Home Assistant Integration 🎾
 
+<!-- ha-marketplace:exclude-start -->
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-eversports/latest/eversports.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-eversports/releases)
 [![Tests](https://github.com/FaserF/ha-eversports/actions/workflows/tests.yaml/badge.svg)](https://github.com/FaserF/ha-eversports/actions/workflows/tests.yaml)
+<!-- ha-marketplace:exclude-end -->
 
 Track court availability from **Eversports** directly in Home Assistant.
 
