@@ -5,12 +5,12 @@ try:
     import probatio as vol
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
-from homeassistant import config_entries
 
+from .config_flow_base import BaseConfigFlow
 from .const import CONF_COURT_IDS, CONF_FACILITY_ID, CONF_SPORT, DOMAIN
 
 
-class EversportsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
+class EversportsConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     """Handle a config flow for Eversports."""
 
     VERSION = 1
@@ -27,7 +27,7 @@ class EversportsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: i
 
             # Create the config entry
             title = f"Eversports {user_input[CONF_SPORT].capitalize()}"
-            return self.async_create_entry(title=title, data=user_input)
+            return await self.async_finish_with_privacy(title=title, data=user_input)
 
         # Define the schema for the user form
         data_schema = vol.Schema(
