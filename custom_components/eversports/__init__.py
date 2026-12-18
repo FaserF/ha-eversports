@@ -20,6 +20,7 @@ from homeassistant.helpers.update_coordinator import (
 )
 
 from .const import (
+from .frontend import async_setup_frontend
     BASE_URL,
     CONF_COURT_IDS,
     CONF_FACILITY_ID,
@@ -67,6 +68,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         f"{DOMAIN}_first_refresh_{entry.entry_id}",
     )
 
+    show_sidebar = bool(entry.options.get('show_in_sidebar', False))
+    entry.async_on_unload(await async_setup_frontend(hass, show_in_sidebar=show_sidebar))
     return True
 
 
