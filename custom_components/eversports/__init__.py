@@ -20,7 +20,6 @@ from homeassistant.helpers.update_coordinator import (
 )
 
 from .const import (
-from .frontend import async_setup_frontend
     BASE_URL,
     CONF_COURT_IDS,
     CONF_FACILITY_ID,
@@ -29,6 +28,7 @@ from .frontend import async_setup_frontend
     LOGGER,
     UPDATE_INTERVAL,
 )
+from .frontend import async_setup_frontend
 
 PLATFORMS: list[Platform] = [
     Platform.SENSOR,
