@@ -43,20 +43,6 @@ Track court availability from **Eversports** directly in Home Assistant.
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.
->
-> Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -76,24 +62,6 @@ Track court availability from **Eversports** directly in Home Assistant.
 - **Easy Configuration**: Simple setup via the Home Assistant UI.
 
 <!-- ha-marketplace:exclude-start -->
-## Installation 🛠️
-
-### Using Home Assistant Marketplace (fka HACS) (Recommended)
-
-1. Open **Home Assistant Marketplace (fka HACS)** in your Home Assistant instance.
-2. Click the three dots in the top right corner and select **Custom repositories**.
-3. Add `https://github.com/FaserF/ha-eversports` with category **Integration**.
-4. Search for **Eversports** and click **Download**.
-5. Restart Home Assistant.
-
-### Manual Installation
-
-1. Download the latest [Release](https://github.com/FaserF/ha-eversports/releases/latest).
-2. Extract the ZIP file.
-3. Copy the `custom_components/eversports` folder to your `<config_dir>/custom_components/` directory.
-4. Restart Home Assistant.
-<!-- ha-marketplace:exclude-end -->
-
 ## Configuration ⚙️
 
 1. Go to **Settings** -> **Devices & Services**.
@@ -225,11 +193,6 @@ logger:
   logs:
     custom_components.eversports: debug
 ```
-
-## Support
-
-If you like this integration, feel free to give it a star on GitHub! ⭐
-Documentation is mostly based on the community's effort. Contributions are welcome.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
@@ -260,7 +223,7 @@ Documentation is mostly based on the community's effort. Contributions are welco
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
