@@ -1,15 +1,15 @@
-from typing import Any
-
 # custom_components/eversports/config_flow.py
 """Config flow for Eversports integration."""
+
+from typing import Any
+
+from .config_flow_base import BaseConfigFlow
+from .const import CONF_COURT_IDS, CONF_FACILITY_ID, CONF_SPORT, DOMAIN
 
 try:
     import probatio as vol
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
-
-from .config_flow_base import BaseConfigFlow
-from .const import CONF_COURT_IDS, CONF_FACILITY_ID, CONF_SPORT, DOMAIN
 
 
 class EversportsConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
