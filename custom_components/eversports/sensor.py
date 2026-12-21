@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -59,7 +61,7 @@ class EversportsSensor(
         return "Keine freien Slots"
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         """Return the state attributes."""
         data = self.coordinator.data
         if not data:
@@ -77,7 +79,7 @@ class EversportsSensor(
         return attributes_data
 
     @property
-    def device_info(self):
+    def device_info(self) -> Any:
         """Return the device info."""
         return {
             "identifiers": {(DOMAIN, self.entry.data[CONF_FACILITY_ID])},

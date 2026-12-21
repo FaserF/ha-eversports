@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.config_entries import ConfigEntry
@@ -81,7 +81,7 @@ class EversportsCalendar(
         ]
 
     @property
-    def device_info(self):
+    def device_info(self) -> Any:
         """Return the device info."""
         return {
             "identifiers": {(DOMAIN, self.entry.data[CONF_FACILITY_ID])},

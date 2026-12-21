@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.components.binary_sensor import (
     BinarySensorEntity,
     BinarySensorEntityDescription,
@@ -59,7 +61,7 @@ class EversportsBinarySensor(
         return self.coordinator.data.get("available_slots_count", 0) > 0
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         """Return the state attributes."""
         if not self.coordinator.data:
             return {}
@@ -71,7 +73,7 @@ class EversportsBinarySensor(
         }
 
     @property
-    def device_info(self):
+    def device_info(self) -> Any:
         """Return the device info."""
         return {
             "identifiers": {(DOMAIN, self.entry.data[CONF_FACILITY_ID])},

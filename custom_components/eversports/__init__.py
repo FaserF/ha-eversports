@@ -103,7 +103,7 @@ class EversportsDataUpdateCoordinator(DataUpdateCoordinator):
             update_interval=UPDATE_INTERVAL,
         )
 
-    async def _async_update_data(self):
+    async def _async_update_data(self) -> Any:
         """Fetch data from API."""
         session = async_get_clientsession(self.hass)
         now = dt_util.now()

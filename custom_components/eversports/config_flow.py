@@ -1,3 +1,5 @@
+from typing import Any
+
 # custom_components/eversports/config_flow.py
 """Config flow for Eversports integration."""
 
@@ -15,7 +17,7 @@ class EversportsConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
 
     VERSION = 1
 
-    async def async_step_user(self, user_input=None):
+    async def async_step_user(self, user_input: Any = None) -> Any:
         """Handle the initial step."""
         errors: dict[str, str] = {}
 
