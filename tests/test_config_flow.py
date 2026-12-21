@@ -2,16 +2,18 @@
 
 from unittest.mock import patch
 
-from custom_components.eversports.const import DOMAIN
 from homeassistant import config_entries, data_entry_flow
 from homeassistant.core import HomeAssistant
 
+from custom_components.eversports.const import DOMAIN
 from tests.const import MOCK_CONFIG
 
 
 async def test_user_form(hass: HomeAssistant) -> None:
     """Test we get the form."""
-    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
     assert result["type"] == data_entry_flow.FlowResultType.FORM
     assert result["errors"] == {}
 

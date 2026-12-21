@@ -1,3 +1,6 @@
+[tool.ruff]
+extend = ".github/faserf/ruff.toml"
+
 [tool.pytest.ini_options]
 pythonpath = "."
 asyncio_mode = "auto"
