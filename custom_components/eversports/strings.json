@@ -16,6 +16,10 @@
         "data": {
           "privacy_accepted": "I understand and accept this data processing"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "description": "Update integration settings."
       }
     },
     "abort": {
@@ -47,6 +51,14 @@
     "data_fetch_failed": {
       "title": "Eversports data fetch failed for {sport}",
       "description": "Eversports data fetch for {sport} at facility {facility_id} has failed for more than 24 hours. This likely means the website layout or API has changed. Please check if there is an update or open a GitHub issue if none exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Configure integration options."
+      }
     }
   }
 }
