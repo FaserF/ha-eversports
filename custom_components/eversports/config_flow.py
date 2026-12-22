@@ -61,7 +61,15 @@ class EversportsConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             {
                 vol.Required(CONF_FACILITY_ID): build_text_selector(),
                 vol.Required(CONF_SPORT, default="tennis"): build_select_selector(
-                    ["tennis", "padel", "badminton", "squash", "basketball", "soccer", "volleyball"],
+                    [
+                        "tennis",
+                        "padel",
+                        "badminton",
+                        "squash",
+                        "basketball",
+                        "soccer",
+                        "volleyball",
+                    ],
                     custom_value=True,
                 ),
                 vol.Required(CONF_COURT_IDS): build_text_selector(),
@@ -74,19 +82,35 @@ class EversportsConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
         entry = self._get_reconfigure_entry()
         if user_input is not None:
             clean = {
-                CONF_FACILITY_ID: parse_facility_input(str(user_input[CONF_FACILITY_ID])),
+                CONF_FACILITY_ID: parse_facility_input(
+                    str(user_input[CONF_FACILITY_ID])
+                ),
                 CONF_SPORT: str(user_input[CONF_SPORT]).strip().lower(),
                 CONF_COURT_IDS: str(user_input[CONF_COURT_IDS]).strip(),
             }
             return await self.async_reconfigure_entry(clean)
         schema = vol.Schema(
             {
-                vol.Required(CONF_FACILITY_ID, default=entry.data.get(CONF_FACILITY_ID, "")): build_text_selector(),
-                vol.Required(CONF_SPORT, default=entry.data.get(CONF_SPORT, "tennis")): build_select_selector(
-                    ["tennis", "padel", "badminton", "squash", "basketball", "soccer", "volleyball"],
+                vol.Required(
+                    CONF_FACILITY_ID, default=entry.data.get(CONF_FACILITY_ID, "")
+                ): build_text_selector(),
+                vol.Required(
+                    CONF_SPORT, default=entry.data.get(CONF_SPORT, "tennis")
+                ): build_select_selector(
+                    [
+                        "tennis",
+                        "padel",
+                        "badminton",
+                        "squash",
+                        "basketball",
+                        "soccer",
+                        "volleyball",
+                    ],
                     custom_value=True,
                 ),
-                vol.Required(CONF_COURT_IDS, default=entry.data.get(CONF_COURT_IDS, "")): build_text_selector(),
+                vol.Required(
+                    CONF_COURT_IDS, default=entry.data.get(CONF_COURT_IDS, "")
+                ): build_text_selector(),
             }
         )
         return self.async_show_form(step_id="reconfigure", data_schema=schema)
@@ -106,8 +130,12 @@ class EversportsOptionsFlow(BaseOptionsFlow):
             return self.async_save_options(user_input)
         schema = vol.Schema(
             {
-                vol.Optional(CONF_COURT_IDS, default=str(self.get_option(CONF_COURT_IDS, ""))): build_text_selector(),
-                vol.Optional("scan_interval", default=int(self.get_option("scan_interval", 15))): build_number_selector(5, 120, step=5, unit="min"),
+                vol.Optional(
+                    CONF_COURT_IDS, default=str(self.get_option(CONF_COURT_IDS, ""))
+                ): build_text_selector(),
+                vol.Optional(
+                    "scan_interval", default=int(self.get_option("scan_interval", 15))
+                ): build_number_selector(5, 120, step=5, unit="min"),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)
