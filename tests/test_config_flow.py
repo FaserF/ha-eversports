@@ -33,6 +33,8 @@ async def test_user_form(hass: HomeAssistant) -> None:
         await hass.async_block_till_done()
 
     assert result2["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
-    assert result2["title"] == f"Eversports {MOCK_CONFIG['sport'].capitalize()}"
+    assert result2["title"] == (
+        f"Eversports {MOCK_CONFIG['sport'].capitalize()} ({MOCK_CONFIG['facility_id']})"
+    )
     assert result2["data"] == MOCK_CONFIG
     assert len(mock_setup_entry.mock_calls) == 1
