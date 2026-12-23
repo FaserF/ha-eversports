@@ -53,6 +53,17 @@
     "data_fetch_failed": {
       "title": "Eversports Datenabruf fehlgeschlagen für {sport}",
       "description": "Der Eversports Datenabruf für {sport} an der Anlage {facility_id} ist seit mehr als 24 Stunden fehlgeschlagen. Dies bedeutet wahrscheinlich, dass sich das Website-Layout oder die API geändert hat. Bitte prüfe ob ein Update verfügbar ist oder öffne ein GitHub Issue."
+    },
+    "restart_required": {
+      "title": "Neustart erforderlich für Update von {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant neu starten",
+            "description": "{domain} wurde auf {version} aktualisiert. Bestätige, um Home Assistant jetzt neu zu starten."
+          }
+        }
+      }
     }
   },
   "options": {

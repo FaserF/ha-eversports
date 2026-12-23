@@ -36,6 +36,7 @@ PLATFORMS: list[Platform] = [
     Platform.SENSOR,
     Platform.BINARY_SENSOR,
     Platform.CALENDAR,
+    Platform.UPDATE,
 ]
 
 _SUPPORTS_ISSUE_CONFIG_ENTRY_ID = (
