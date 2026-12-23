@@ -35,165 +35,54 @@ Homeassistant Integration to get eversports sports data
 [🛡️ Security](https://faserf.github.io/ha-eversports/security/)
 <!-- readme:docs-end -->
 
-<!-- readme:custom-start -->
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-eversports/latest/eversports.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-eversports/releases)
-<!-- ha-marketplace:exclude-end -->
+<!-- readme:auto-start -->
 
-Track court availability from **Eversports** directly in Home Assistant.
+## 🏗️ Architecture Overview
 
----
+Homeassistant Integration to get eversports sports data (`v1.0.1-dev0`)
 
-## 🔌 Recommended Hardware & Ecosystem Links
+- **Type:** `ha-integration`
+- **Repository:** `https://github.com/FaserF/ha-eversports`
+- **HA Domain:** `eversports` (`cloud_polling`)
+- **Detected CLI Flags:** 3 option(s)
 
-| Device / Service | Integration Use Case | Link |
+## 📋 Prerequisites
+
+- Home Assistant `2026.11.0+`
+- HACS / Home Assistant Marketplace (recommended) or manual copy
+
+## 🚀 Quickstart
+
+1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/eversports` into your HA `/config/custom_components/`.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & Services → Add Integration** and select **Eversports Court Availability**.
+
+## ⚙️ Configuration
+
+| Key | Scope | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `facility_id` | `config:user` | `string/auto` | Facility ID |
+| `sport` | `config:user` | `string/auto` | Sport Name (e.g., squash) |
+| `court_ids` | `config:user` | `string/auto` | Court IDs (comma-separated) |
+| `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+
+## 🔗 Automatic FaserF Ecosystem Connectors
+
+| Connector | Protocol | Integration |
 | :--- | :--- | :--- |
-| **Trade Republic (Zinsen & kostenlose ETF-Sparpläne)** | Kompatibel mit Home Assistant Depot- & Cashflow-Sensoren | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/tr) |
-| **Finanzfluss Copilot Dashboard** | Automatische Konto-, Depot- & Freistellungsauftrag-Synchronisation | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/finanzfluss) |
+| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
----
+## 🛠️ Troubleshooting
 
-## Features ✨
+- `cannot_connect`: Failed to connect. Please check host, network, or service availability.
+- `invalid_auth`: Invalid authentication credentials.
+- `invalid_url`: Invalid URL format.
+- `no_results`: No matching results found. Please adjust your search.
+- `privacy_required`: Please confirm the data processing notice to continue.
+- `timeout`: Connection timed out. Please try again.
+- `unknown`: Unexpected error occurred.
 
-- **Availability Monitoring**: Check free slots for specific sports and facilities.
-- **Detailed Attributes**: Get next slot time, available count, and more.
-- **Calendar Integration**: View all available slots directly in your calendar.
-- **Binary Sensor**: Simple "Yes/No" sensor for available slots.
-- **Health Checks**: Automatic Home Assistant Repair notification if data cannot be fetched for 24 hours (e.g., due to API or website changes).
-- **Easy Configuration**: Simple setup via the Home Assistant UI.
-
-<!-- ha-marketplace:exclude-start -->
-## Configuration ⚙️
-
-1. Go to **Settings** -> **Devices & Services**.
-2. Click **Add Integration**.
-3. Search for **Eversports**.
-4. Follow the configuration steps providing your Facility ID, Sport, and Court IDs.
-
-### Finding Required IDs
-
-1. Visit the booking page of your facility on Eversports.
-2. Open your browser's Developer Tools (F12) and go to the **Network** tab.
-3. Refresh the page and look for a request starting with `https://www.eversports.de/widget/api/slot?`.
-4. The URL contains the `facilityId`, `sport`, and `courts[]` parameters you need.
-
-## Automation Examples 🤖
-
-Here are some examples of how you can use the Eversports sensors in your Home Assistant automations.
-
-<details>
-<summary><b>1. Persistent Notification when a slot becomes available</b></summary>
-
-This automation sends a notification to the Home Assistant frontend whenever a new slot is found.
-
-```yaml
-alias: "Eversports: Notify available slot"
-trigger:
-  - platform: state
-    entity_id: sensor.eversports_squash_next_available
-condition:
-  - condition: not
-    conditions:
-      - condition: state
-        entity_id: sensor.eversports_squash_next_available
-        state: "Keine freien Slots"
-action:
-  - service: notify.persistent_notification
-    data:
-      title: "Squash Slot Available! 🎾"
-      message: >
-        A slot is available at {{ states('sensor.eversports_squash_next_available') }}.
-        Total free slots today: {{ state_attr('sensor.eversports_squash_next_available', 'available_slots_count') }}
-```
-
-</details>
-
-<details>
-<summary><b>2. Mobile Notification (App/Telegram) with details</b></summary>
-
-Get a push notification on your phone with the exact time and a list of all available slots.
-
-```yaml
-alias: "Eversports: Mobile Alert"
-trigger:
-  - platform: state
-    entity_id: sensor.eversports_squash_next_available
-condition:
-  - condition: not
-    conditions:
-      - condition: state
-        entity_id: sensor.eversports_squash_next_available
-        state: "Keine freien Slots"
-action:
-  - service: notify.mobile_app_your_phone
-    data:
-      title: "Eversports Squash"
-      message: >
-        Next free slot: {{ states('sensor.eversports_squash_next_available') }}
-        All times: {{ state_attr('sensor.eversports_squash_next_available', 'available_slots_list') | join(', ') }}
-      data:
-        clickAction: "https://www.eversports.de/s/{{ state_attr('sensor.eversports_squash_next_available', 'facility_id') }}"
-```
-
-</details>
-
-<details>
-<summary><b>3. Custom Markdown Card for Dashboard</b></summary>
-
-Use this template in a manual **Markdown Card** to get a beautiful overview of available times.
-
-```text
-### Eversports Squash 🎾
-{% set state = states('sensor.eversports_squash_next_available') %}
-{% if state != 'Keine freien Slots' %}
-**Next Slot:** {{ state }}
-**Free today:** {{ state_attr('sensor.eversports_squash_next_available', 'available_slots_count') }}
-
-**Available Times:**
-{% for time in state_attr('sensor.eversports_squash_next_available', 'available_slots_list') %}
-- {{ time }}
-{% endfor %}
-
-[Book now](https://www.eversports.de/s/{{ state_attr('sensor.eversports_squash_next_available', 'facility_id') }})
-{% else %}
-*Currently no slots available for today.*
-{% endif %}
-```
-
-</details>
-
-<details>
-<summary><b>4. Alert if integration stops working (24h failure)</b></summary>
-
-Since we implemented a repair issue, you can also monitor the "last update" attribute to get an early warning.
-
-```yaml
-alias: "Eversports: API Failure Alert"
-trigger:
-  - platform: template
-    value_template: >
-      {{ (now() - as_datetime(state_attr('sensor.eversports_squash_next_available', 'last_update'))).total_seconds() > 86400 }}
-action:
-  - service: notify.persistent_notification
-    data:
-      title: "Eversports Timeout"
-      message: "The Eversports integration hasn't updated for 24 hours. Check the Repairs section!"
-```
-
-</details>
-
-## Troubleshooting 🔍
-
-If you see a Home Assistant Repair issue, it means the integration hasn't been able to fetch data for 24 hours. This usually happens if Eversports changes their website structure. Please check for updates or [open an issue](https://github.com/FaserF/ha-eversports/issues).
-
-To enable debug logging, add this to your `configuration.yaml`:
-
-```yaml
-logger:
-  default: info
-  logs:
-    custom_components.eversports: debug
-```
-<!-- readme:custom-end -->
+<!-- readme:auto-end -->
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
