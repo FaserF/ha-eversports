@@ -65,6 +65,8 @@ Homeassistant Integration to get eversports sports data (`v1.0.1-dev0`)
 | `sport` | `config:user` | `string/auto` | Sport Name (e.g., squash) |
 | `court_ids` | `config:user` | `string/auto` | Court IDs (comma-separated) |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 
 ## 🔗 Automatic FaserF Ecosystem Connectors
 
