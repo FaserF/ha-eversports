@@ -1,6 +1,6 @@
 """Fixtures for Eversports tests."""
 
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 
@@ -27,3 +27,14 @@ def stub_panel_custom_dependency(hass):
     hass.config.components.add("frontend")
     hass.config.components.add("panel_custom")
     yield
+
+
+@pytest.fixture(autouse=True)
+def mock_self_update_fetch():
+    """Prevent the self-update entity from fetching GitHub releases in unit tests."""
+    with patch(
+        "custom_components.eversports.self_update_base.async_fetch_github_release",
+        new_callable=AsyncMock,
+        return_value=None,
+    ):
+        yield
