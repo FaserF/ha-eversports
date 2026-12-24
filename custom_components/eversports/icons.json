@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "slots_available": {
+        "default": "mdi:tennis-ball",
+        "state": {
+          "off": "mdi:tennis-ball-outline"
+        }
+      }
+    },
+    "calendar": {
+      "availability": {
+        "default": "mdi:calendar-check"
+      }
+    },
+    "sensor": {
+      "next_available": {
+        "default": "mdi:clock-check-outline"
+      }
+    }
+  }
+}
