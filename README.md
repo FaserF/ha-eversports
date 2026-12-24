@@ -28,9 +28,9 @@ Homeassistant Integration to get eversports sports data
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-eversports/](https://faserf.github.io/ha-eversports/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the website & interactive documentation at **[https://faserf.github.io/ha-eversports/](https://faserf.github.io/ha-eversports/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [🛡️ Security](https://faserf.github.io/ha-eversports/security/)
 <!-- readme:docs-end -->
