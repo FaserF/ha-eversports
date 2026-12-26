@@ -31,6 +31,7 @@ from .const import (
     UPDATE_INTERVAL,
 )
 from .frontend import async_setup_frontend
+from .pii_migration import async_sanitize_entry_and_registry
 
 PLATFORMS: list[Platform] = [
     Platform.SENSOR,
@@ -60,6 +61,7 @@ def _async_create_issue(
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Eversports from a config entry."""
+    await async_sanitize_entry_and_registry(hass, entry, "Eversports")
     coordinator = EversportsDataUpdateCoordinator(hass, entry)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
