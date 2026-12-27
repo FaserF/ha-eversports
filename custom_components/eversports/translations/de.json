@@ -8,6 +8,11 @@
           "facility_id": "Anlagen-ID (Facility ID)",
           "sport": "Sportart (z.B. squash)",
           "court_ids": "Court-IDs (kommagetrennt)"
+        },
+        "data_description": {
+          "facility_id": "Eversports-Standort-/Facility-ID aus der Buchungs-URL.",
+          "sport": "Sportart für die Platzverfügbarkeit (z. B. squash, padel).",
+          "court_ids": "Optionale kommagetrennte Liste bestimmter Platz-IDs."
         }
       },
       "privacy": {
@@ -17,6 +22,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Bestätige, dass du verstehst, wie diese Integration Daten lokal und mit dem konfigurierten Dienst verarbeitet.",
+          "sentinel_issues_opt_in": "Optional: sendet bereinigte Fehler- und Diagnoseberichte an HA Sentinel, um Bugs früh zu erkennen.",
+          "sentinel_analytics_opt_in": "Optional: sendet anonyme, aggregierte Nutzungszähler an HA Sentinel (ohne personenbezogene Daten)."
         }
       },
       "reconfigure": {
@@ -77,6 +87,9 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub-Token zur Erhöhung des API-Rate-Limits für Update-Prüfungen."
             }
           }
         }
